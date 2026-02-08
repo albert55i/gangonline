@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gangas Place - Marca tu territorio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🎨 GANGAS PLACE</h1>
+            <p class="subtitle">Marca tu territorio, representa tu ganga</p>
+        </header>
+
+        <!-- Panel de Usuario -->
+        <div class="user-panel">
+            <div class="user-info">
+                <span id="username">Invitado</span>
+                <span id="userGanga">Sin ganga</span>
+            </div>
+            <button id="btnOpenModal" class="btn-primary">Unirse/Crear Ganga</button>
+        </div>
+
+        <!-- Canvas Principal -->
+        <div class="canvas-container">
+            <canvas id="canvas" width="800" height="600"></canvas>
+            <div class="canvas-info">
+                <span>Clicks disponibles: <strong id="clicksLeft">10</strong></span>
+                <span>Posición: <strong id="position">-</strong></span>
+            </div>
+        </div>
+
+        <!-- Panel de Gangas -->
+        <div class="gangas-panel">
+            <h2>Gangas Activas</h2>
+            <div id="gangasList" class="gangas-list">
+                <!-- Se llenará dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="leaderboard">
+            <h2>🏆 Top Gangas</h2>
+            <ol id="leaderboardList">
+                <!-- Se llenará dinámicamente -->
+            </ol>
+        </div>
+    </div>
+
+    <!-- Modal para crear/unirse a ganga -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Elige tu Ganga</h2>
+            
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="join">Unirse</button>
+                <button class="tab-btn" data-tab="create">Crear Nueva</button>
+            </div>
+
+            <!-- Tab Unirse -->
+            <div id="joinTab" class="tab-content active">
+                <h3>Gangas Disponibles</h3>
+                <div id="availableGangas" class="gangas-grid">
+                    <!-- Se llenará dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Tab Crear -->
+            <div id="createTab" class="tab-content">
+                <h3>Crea tu Ganga</h3>
+                <form id="createGangaForm">
+                    <div class="form-group">
+                        <label for="gangaName">Nombre de la Ganga:</label>
+                        <input type="text" id="gangaName" placeholder="Ej: Los Bloods, Los Crips..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gangaColor">Color:</label>
+                        <div class="color-picker">
+                            <input type="color" id="gangaColor" value="#FF0000" required>
+                            <span id="colorPreview"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="gangaTag">Tag (2-4 letras):</label>
+                        <input type="text" id="gangaTag" placeholder="Ej: BLD, CRP..." maxlength="4" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Crear Ganga</button>
+                </form>
+            </div>
+
+            <!-- Tab Username -->
+            <div class="form-group" style="margin-top: 20px;">
+                <label for="usernameInput">Tu nombre:</label>
+                <input type="text" id="usernameInput" placeholder="Escribe tu nombre...">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
